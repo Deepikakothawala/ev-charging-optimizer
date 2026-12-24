@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "author": "Smart EV Charging Station Optimizer",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+
+    { "type": "wokwi-potentiometer", "id": "potV", "top": -110, "left": -230,
+      "attrs": { "label": "Voltage" } },
+    { "type": "wokwi-potentiometer", "id": "potI", "top": 30, "left": -230,
+      "attrs": { "label": "Current" } },
+
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 230, "left": -150, "attrs": {} },
+
+    { "type": "wokwi-led", "id": "ledG", "top": -130, "left": 300,
+      "attrs": { "color": "green", "label": "ALLOW" } },
+    { "type": "wokwi-led", "id": "ledY", "top": -130, "left": 360,
+      "attrs": { "color": "yellow", "label": "THROTTLE" } },
+    { "type": "wokwi-led", "id": "ledR", "top": -130, "left": 420,
+      "attrs": { "color": "red", "label": "DEFER" } },
+
+    { "type": "wokwi-resistor", "id": "rG", "top": -50, "left": 290, "rotate": 90,
+      "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rY", "top": -50, "left": 350, "rotate": 90,
+      "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rR", "top": -50, "left": 410, "rotate": 90,
+      "attrs": { "value": "220" } },
+
+    { "type": "wokwi-pushbutton", "id": "btnIn", "top": 230, "left": 250,
+      "attrs": { "color": "green", "label": "Plug-in" } },
+    { "type": "wokwi-pushbutton", "id": "btnOut", "top": 230, "left": 370,
+      "attrs": { "color": "red", "label": "Plug-out" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "potV:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "potV:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "potV:SIG", "esp:34", "orange", [ "v0" ] ],
+
+    [ "potI:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "potI:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "potI:SIG", "esp:35", "blue", [ "v0" ] ],
+
+    [ "relay1:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "relay1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "relay1:IN", "esp:26", "purple", [ "v0" ] ],
+
+    [ "esp:18", "rG:1", "green", [ "v0" ] ],
+    [ "rG:2", "ledG:A", "green", [ "h0" ] ],
+    [ "ledG:C", "esp:GND.2", "black", [ "v0" ] ],
+
+    [ "esp:19", "rY:1", "yellow", [ "v0" ] ],
+    [ "rY:2", "ledY:A", "yellow", [ "h0" ] ],
+    [ "ledY:C", "esp:GND.2", "black", [ "v0" ] ],
+
+    [ "esp:23", "rR:1", "red", [ "v0" ] ],
+    [ "rR:2", "ledR:A", "red", [ "h0" ] ],
+    [ "ledR:C", "esp:GND.2", "black", [ "v0" ] ],
+
+    [ "esp:32", "btnIn:1.l", "green", [ "v0" ] ],
+    [ "btnIn:2.l", "esp:GND.2", "black", [ "v0" ] ],
+
+    [ "esp:33", "btnOut:1.l", "red", [ "v0" ] ],
+    [ "btnOut:2.l", "esp:GND.2", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
